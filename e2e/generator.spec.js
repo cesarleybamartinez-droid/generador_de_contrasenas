@@ -99,4 +99,36 @@ test.describe('Suite E2E: KEYVAULT Generador de Contraseñas', () => {
     }
   });
 
+  test('7. PWA: debe exponer un manifiesto instalable con íconos', async ({ page, request }) => {
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', 'manifest.json');
+
+    const response = await request.get('/manifest.json');
+    expect(response.ok()).toBeTruthy();
+    const manifest = await response.json();
+    expect(manifest.short_name).toBe('KEYVAULT');
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.icons.some((icon) => icon.sizes === '512x512' && icon.purpose === 'maskable')).toBeTruthy();
+  });
+
+  test('8. PWA: debe abrir y generar contraseñas sin conexión a internet', async ({ page, context }) => {
+    // 1. Primera visita con red: esperamos a que el Service Worker controle la página
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+      }
+    });
+
+    // 2. Cortamos la red (modo avión) y recargamos la página
+    await context.setOffline(true);
+    await page.reload();
+
+    // 3. La app debe cargar desde caché y seguir funcionando
+    await expect(page.locator('#btn-generate')).toBeVisible();
+    await page.locator('#btn-generate').click();
+    expect(await page.locator('#password-output').inputValue()).toHaveLength(16);
+
+    await context.setOffline(false);
+  });
+
 });

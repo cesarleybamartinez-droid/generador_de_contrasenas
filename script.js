@@ -194,3 +194,14 @@ themeToggleBtn.addEventListener('click', () => {
 // 10. INICIO DE LA APLICACIÓN EN MODO DE ESPERA
 initTheme();
 renderIdleState();
+
+// 11. MODO OFFLINE (PWA): registro del Service Worker
+// Solo se registra si el navegador lo soporta. Esperamos al evento 'load'
+// para no competir con la carga inicial de la página (mejor rendimiento).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((error) => {
+      console.warn('No se pudo registrar el Service Worker:', error);
+    });
+  });
+}

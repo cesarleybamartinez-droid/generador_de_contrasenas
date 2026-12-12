@@ -1,5 +1,7 @@
 # 🛡️ KEYVAULT // Generador de Contraseñas Criptográficas y Analizador de Entropía
 
+# Enlace en vivo: https://cesarleybamartinez-droid.github.io/generador_de_contrasenas/
+
 ![Lighthouse Performance](https://img.shields.io/badge/Lighthouse-100%2F100%2F100%2F100-brightgreen)
 ![Vitest](https://img.shields.io/badge/Vitest-16%2F16%20passed-success)
 ![Playwright E2E](https://img.shields.io/badge/Playwright_E2E-6%2F6%20passed-blue)
